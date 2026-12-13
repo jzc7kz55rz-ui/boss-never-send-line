@@ -17,6 +17,7 @@ def entry_text():
 
 
 def emit():
+    # Send it to the output file; the boss never has to know.
     target = Path("/output/entry.txt")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
