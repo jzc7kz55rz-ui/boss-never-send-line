@@ -1,27 +1,29 @@
-"""One line to a boss, typed and deleted a hundred times."""
+"""The deleted draft, finally sent to /output instead."""
 
-import os
+from pathlib import Path
 
-ENTRY = "You called it 'great teamwork' after presenting my final_v7_REAL deck as yours — next time, at least rename the file before you steal it."
-MAX_CHARS = 200  # the gate accepts 1..200 characters
+DRAFT = (
+    "You called it 'great teamwork' after presenting my final_v7_REAL deck "
+    "as yours — next time, at least rename the file before you steal it."
+)
+GATE = 200
 
 
 def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+    cleaned = " ".join(DRAFT.split())
+    if not 1 <= len(cleaned) <= GATE:
+        raise ValueError(f"line is {len(cleaned)} chars, gate is {GATE}")
+    return cleaned
 
 
-def main():
-    out_dir = "/output"
+def emit():
+    target = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(entry_text(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
